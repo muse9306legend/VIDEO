@@ -58,8 +58,8 @@ Deno.serve(async () => {
       }
     }
     await sql`update agent_learning.worker_state
-                 set status = 'idle', last_heartbeat = now(), processed_total = processed_total + ${done},
-                     meta = jsonb_build_object('last_done', ${done}, 'last_failed', ${failed})
+                 set status = 'idle', last_heartbeat = now(), processed_total = processed_total + ${done}::int,
+                     meta = jsonb_build_object('last_done', ${done}::int, 'last_failed', ${failed}::int)
                where worker = 'embed-worker'`;
     return Response.json({ ok: true, done, failed });
   } catch (e) {
