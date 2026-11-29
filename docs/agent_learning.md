@@ -1,5 +1,7 @@
 # agent_learning — 24시간 자동 학습 시스템 설치 안내 (트윈루지 Supabase)
 
+> **설치 완료 (2026-11-29)**: twinroozi_hompage(`hfxxsviprhhlyfzxnejy`)에 테이블 13개, 첫 학습 자료 39건(`db/agent_learning_seed_docs.sql`), 워커는 **`clever-task`** 라는 이름으로 배포(코드는 `supabase/functions/embed-worker/index.ts`), pg_cron `agent-learning-embed`(1분)·`agent-learning-daily`(매일 03:17 KST) 동작 중. 호출 키는 legacy service_role(Vault `embed_worker_key`) — 2027년 초 legacy 키 종료 전에 새 키 방식으로 바꿔야 함.
+
 과제 화면(`agent_learning` 스키마, 테이블 13개)과 같은 구성을 트윈루지 프로젝트에 만든다.
 PC가 꺼져 있어도 Supabase 클라우드에서 계속 돈다.
 
@@ -32,7 +34,7 @@ PC가 꺼져 있어도 Supabase 클라우드에서 계속 돈다.
    select vault.create_secret('<service_role 키>', 'embed_worker_key');
    select cron.schedule('agent-learning-embed', '* * * * *', $$
      select net.http_post(
-       url := 'https://<프로젝트ref>.supabase.co/functions/v1/embed-worker',
+       url := 'https://<프로젝트ref>.supabase.co/functions/v1/<함수 이름: 트윈루지는 clever-task>',
        headers := jsonb_build_object('Authorization', 'Bearer ' ||
          (select decrypted_secret from vault.decrypted_secrets where name = 'embed_worker_key')),
        body := '{}'::jsonb);
