@@ -34,6 +34,8 @@ The `pipeline.py::preview()` path renders a single frame through the same `compo
 | `editor/render.py` | Overlay placement (`title_pos`, `name_pos`, `prepare_card`), `compose`, `render`. |
 | `editor/ai.py` | Claude calls. |
 | `editor/images.py` | ChatGPT image generation. |
+| `editor/youtube.py` | YouTube Data API (OAuth): fetch unanswered viewer comments, Claude reply drafts (`ai.draft_replies`), post approved replies. State in `jobs/_comments/`. |
+| `comments.py` | Comment replies from the command line, confirming each reply. |
 | `assets/fonts` | Gaegu (OFL). |
 | `assets/models` | YuNet face detector (opencv_zoo). |
 
@@ -50,6 +52,7 @@ The `pipeline.py::preview()` path renders a single frame through the same `compo
 - **No text inside AI images**: image models misspell Korean. Short labels are rendered by us under the picture.
 - **Sermon-specific editing**: never cut inside Bible readings or prayers, keep deliberate pauses (`min_silence` default 1.0 s), and when unsure keep the word.
 - **Graceful degradation**: without `ANTHROPIC_API_KEY`, only strong fillers ("어/음") are cut. Without `OPENAI_API_KEY`, no cards are added. Every AI failure is logged and the edit continues.
+- **YouTube replies are never posted without a person's approval**: the UI posts only checked rows, the CLI asks per reply. Do not add an unattended auto-post mode. OAuth files (`youtube_client_secret.json`, `youtube_token.json`) are gitignored, like `.env`.
 - **Long videos (30–60 min)**: never hold full-length audio or video in memory. Stream through `FrameReader` and `AudioWriter`, and read wav ranges with `wave.setpos`.
 
 ## Claude API usage

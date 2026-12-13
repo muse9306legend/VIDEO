@@ -6,3 +6,5 @@ opencv-python>=5
 numpy
 playwright
 pydantic
+google-api-python-client
+google-auth-oauthlib
