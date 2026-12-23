@@ -57,5 +57,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "edu.twinroozi.com"
+        }
+      ],
+      "destination": "https://twinroozi.com/#edu",
+      "permanent": false
+    }
   ]
 }
